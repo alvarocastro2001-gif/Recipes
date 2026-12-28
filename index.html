@@ -50,7 +50,7 @@ main{padding-bottom:36px}#resume{width:100%;margin-top:18px}
 .hero{background:var(--tint);padding:max(12px,env(safe-area-inset-top)) 0 20px}.hero .wrap{position:relative}.hero .round{position:absolute;left:18px;top:0}.hero .heart{right:18px;top:2px}.hero .heart .icon{width:48px;height:48px;padding:12px}.hero .dish{height:212px}.hero p{margin:.5em 0 0;font-weight:500}.hero .badge{margin-bottom:8px}
 .stepper{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-radius:18px;padding:8px;margin:14px 0 6px}.stepper output{font:700 1.25rem Gabarito,sans-serif}
 .lock{background:var(--panel);border-radius:14px;padding:14px 16px}
-.list{list-style:none;padding:0;margin:8px 0}.list li{display:grid;grid-template-columns:6rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list b{font-variant-numeric:tabular-nums}small{display:block}h2 small{display:inline}
+.list{list-style:none;padding:0;margin:8px 0}.list li{display:grid;grid-template-columns:6rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list b{font-variant-numeric:tabular-nums}.list .basics{border:0;color:var(--soft)}small{display:block}h2 small{display:inline}
 .switch{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 0;cursor:pointer}.switch input{width:26px;height:26px;flex:none;accent-color:var(--act);margin:0}
 .label{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:.96rem}.soft{color:var(--soft);font-size:.94rem}.warn{border:2px solid var(--act);border-radius:12px;padding:12px 14px}.error{color:var(--act);font-weight:600}.error:empty{display:none}
 .how ol{list-style:none;counter-reset:s;padding:0;margin:10px 0}.how li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;padding:12px 0}.how li:before{content:counter(s);font:800 1.4rem/1.1 Gabarito,sans-serif;color:var(--act)}
@@ -60,9 +60,9 @@ textarea,.field input{width:100%;background:var(--ground);border:2px solid var(-
 .none{text-align:center;padding:48px 0}
 #dock{position:sticky;bottom:0;z-index:5}#bar:not(:empty){background:var(--ground);padding:10px max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));border-top:1px solid var(--line)}#bar>*{width:100%;max-width:680px;margin-inline:auto;display:flex}#bar .row{flex-wrap:nowrap}#bar .row>*{flex:1}
 body[data-view=cook]{background:var(--tint)}body[data-view=cook] #bar{background:var(--tint);border:0}
-.cook{flex:1;display:flex;flex-direction:column}.cook header{padding-top:max(12px,env(safe-area-inset-top));flex-wrap:nowrap}.where{text-align:right;font-weight:600;line-height:1.3}.where .plain{display:block;margin-left:auto;padding:0 0 0 14px;min-height:44px;font-size:.9rem;font-weight:500}.cook small{color:inherit}
+.cook{flex:1;display:flex;flex-direction:column}.cook header{padding-top:max(12px,env(safe-area-inset-top));flex-wrap:nowrap}.where{text-align:right;font-weight:600;line-height:1.3}.awake{margin:12px 18px 0;min-height:48px;padding:10px 16px;border:0;border-radius:12px;background:var(--ground);color:var(--ink);font-weight:600;text-align:left}.cook small{color:inherit}
 .progress{display:flex;gap:4px;padding:10px 18px 0;max-width:1160px;width:100%;margin-inline:auto}.progress i{flex:1;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent)}.progress .on{background:var(--ink)}
-.cook main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:820px;padding-block:22px}.cook h1{font-size:clamp(2rem,8vw,3.4rem)}.step{font-size:clamp(1.42rem,5.6vw,2.1rem);line-height:1.38;margin:.55em 0}.say{font-size:1.15rem}.amt{font-weight:700}
+.cook main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:820px;padding-block:22px}.cook h1{font-size:clamp(2rem,8vw,3.4rem)}.step{font-size:clamp(1.42rem,5.6vw,2.1rem);line-height:1.38;margin:.55em 0}.say{font-size:1.15rem}.amt{font-weight:700}.nb{white-space:nowrap}
 .times{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.times .big{min-height:62px;font-size:1.25rem}.ready{display:grid;gap:0 28px}.keys{display:none;font-size:.9rem;text-align:center}
 #timers{max-height:38dvh;overflow:auto}
 .timer{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--ground);padding:8px 18px;border-top:1px solid var(--soft)}.timer .what{flex:1;min-width:0;line-height:1.2;font-weight:600}.count{font:800 1.6rem Gabarito,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.timer .round{width:44px;height:44px}.timer.over{background:var(--act);color:var(--on-act)}.timer.over .pause{display:none}
@@ -81,6 +81,7 @@ dialog{border:0;border-radius:20px;background:var(--ground);color:var(--ink);pad
 <script>
 'use strict';
 /* ===== 1. Starting recipes =====
+   Kept simple on purpose: at most 7 main ingredients and 4 short steps. Extras go in "up", to add later.
    Ingredients: "amount unit name, how to cut it". End with "(optional)" for extras that start switched off.
    Steps: "Heading: text". Amounts in [brackets] change with the portions. "10 minutes" becomes a timer. */
 const START = [
@@ -88,50 +89,43 @@ const START = [
 /* ---- Breakfasts ---- */
 {
   id: 'yoghurt-oats', type: 'breakfast', title: 'Yoghurt, fruit and crunchy oats',
-  time: 10, pans: '1 pan', base: 1, keep: 0, field: '#ffb7c4', art: 'yoghurt', tags: 'sweet fresh crunchy',
+  time: 8, pans: '1 pan', base: 1, keep: 0, field: '#ffb7c4', art: 'yoghurt', tags: 'sweet fresh crunchy',
   ingredients: [
+    '200 g Greek yoghurt',
+    '150 g seasonal fruit, such as berries, peach or kiwifruit',
     '40 g rolled oats',
     '1 tsp butter',
     '2 tsp honey',
-    '¼ tsp cinnamon',
-    '1 pinch salt',
-    '200 g Greek yoghurt',
-    '150 g seasonal fruit, such as berries, peach or kiwifruit',
   ],
   steps: [
-    'Toast the oats: Melt [1 tsp butter] in a small pan on medium heat. Add [40 g rolled oats], [¼ tsp cinnamon] and [1 pinch salt]. Stir for 4 minutes, until golden and nutty.',
-    'Make them crunchy: Take the pan off the heat and stir in [1 tsp honey]. Spread the oats on a plate and leave them for 3 minutes. They crisp as they cool.',
-    'Cut the fruit: Cut [150 g seasonal fruit] into bites.',
-    'Build the bowl: Spoon [200 g Greek yoghurt] into a bowl. Add the fruit and the oats, then finish with [1 tsp honey].',
+    'Toast the oats: Melt [1 tsp butter] in a small pan on medium heat. Stir in [40 g rolled oats] and toast for 4 minutes, until golden. Off the heat, mix in [2 tsp honey].',
+    'Build the bowl: Cut [150 g seasonal fruit] into bites. Put it on [200 g Greek yoghurt] and top with the oats.',
   ],
   storage: 'The oats can be toasted the day before and kept in a closed jar. Cut fruit goes in the fridge, within 2 days.',
-  technique: 'Toasting: Keep the oats moving on medium heat and stop when they smell nutty. One shade too dark and they turn bitter.',
-  up: 'Squeeze a little lemon over the fruit and wait five minutes. It gets juicier and sharper.',
-  twist: 'Go savoury: leave out the honey and cinnamon, and top the yoghurt with tomato, cucumber, chilli flakes, olive oil and the salted oats.',
+  technique: 'Toasting: Keep the oats moving and stop when they smell nutty. They turn crisp as they cool. One shade too dark and they are bitter.',
+  up: 'Add a pinch of cinnamon to the oats and a squeeze of lemon to the fruit.',
+  twist: 'Go savoury: leave out the honey, salt the oats, and top the yoghurt with tomato, cucumber, chilli flakes and olive oil.',
 },
 {
   id: 'apple-porridge', type: 'breakfast', title: 'Spiced apple porridge',
   time: 12, pans: '1 pot', base: 1, keep: 2, field: '#f8c79b', art: 'porridge', tags: 'sweet creamy warm',
   ingredients: [
     '50 g rolled oats',
-    '200 ml milk',
-    '100 ml water',
+    '300 ml milk',
     '1 apple, diced, skin on',
-    '1 tsp butter',
     '2 tsp honey',
     '½ tsp cinnamon',
     '1 pinch salt',
     '15 g walnuts, chopped (optional)',
   ],
   steps: [
-    'Cook the apple: Melt [1 tsp butter] in a small pot on medium heat. Add [1 apple], [½ tsp cinnamon] and [1 tsp honey]. Stir now and then for 4 minutes, until soft at the edges. Set a spoonful aside for the top.',
-    'Simmer the oats: Add [50 g rolled oats], [200 ml milk], [100 ml water] and [1 pinch salt]. Simmer gently for 5 minutes, stirring often, until creamy.',
-    'Rest and serve: Take the pot off the heat for a minute: it thickens. Top with the saved apple and [1 tsp honey].',
+    'Soften the apple: Put [1 apple], [½ tsp cinnamon], [2 tsp honey] and a splash of water in a small pot. Cook on medium heat for 4 minutes, until soft at the edges.',
+    'Simmer the oats: Add [50 g rolled oats], [300 ml milk] and [1 pinch salt]. Simmer gently for 5 minutes, stirring often, until creamy.',
     '(optional) Add the nuts: Scatter [15 g walnuts] on top.',
   ],
   storage: 'It sets firm when cold. Loosen it with a splash of milk while it heats.',
   technique: 'Stirring for creaminess: Stir often at the end. It releases the starch and makes the porridge creamy without cream.',
-  up: 'Toast the dry oats in the pot for two minutes before the apple goes in.',
+  up: 'Cook the apple in a teaspoon of butter instead of water, and save a spoonful for the top.',
   twist: 'Swap the apple for pear and fresh ginger, or for grated carrot and a little extra honey.',
 },
 {
@@ -145,10 +139,8 @@ const START = [
     '1 pinch salt',
   ],
   steps: [
-    'Grate the tomato: Halve [1 large ripe tomato]. Grate the cut side on the coarse side of a grater until only the skin is left. Stir in [1 pinch salt].',
-    'Toast the bread: Toast [2 slices sourdough] for 3 minutes, until deep golden and firm.',
-    'Rub the garlic: Rub the hot toast with the cut side of [½ clove garlic]. One or two strokes are enough.',
-    'Finish: Spoon the tomato over the toast and pour on [1 tbsp olive oil]. Eat while it is crisp.',
+    'Grate the tomato: Halve [1 large ripe tomato] and grate it until only the skin is left. Stir in [1 pinch salt].',
+    'Toast and top: Toast [2 slices sourdough] for 3 minutes, until deep golden. Rub the hot toast with [½ clove garlic]. Add the tomato and [1 tbsp olive oil].',
   ],
   storage: 'Grated tomato alone goes in the fridge, within 2 days. Toast it goes on must be fresh.',
   technique: 'Toasting dark enough: The bread has to be firm to stay crisp under wet tomato. Pour off extra juice if the tomato is watery.',
@@ -157,46 +149,39 @@ const START = [
 },
 {
   id: 'avocado-toast', type: 'breakfast', title: 'Avocado toast with chilli and lime',
-  time: 8, pans: 'Toaster', base: 1, keep: 0, field: '#ffd071', art: 'avocadoToast', tags: 'spicy fresh creamy crispy',
+  time: 6, pans: 'Toaster', base: 1, keep: 0, field: '#ffd071', art: 'avocadoToast', tags: 'spicy fresh creamy crispy',
   ingredients: [
     '2 slices sourdough',
     '1 small avocado',
     '½ lime',
     '¼ tsp chilli flakes',
-    '1 tsp olive oil',
     '1 pinch salt',
   ],
   steps: [
     'Toast the bread: Toast [2 slices sourdough] for 3 minutes, until crisp.',
-    'Crush the avocado: Scoop [1 small avocado] into a bowl. Add the juice of [½ lime] and [1 pinch salt]. Crush it with a fork and keep it chunky.',
-    'Finish: Spread the avocado on the toast. Add [¼ tsp chilli flakes] and [1 tsp olive oil].',
+    'Crush and top: Crush [1 small avocado] with the juice of [½ lime] and [1 pinch salt], and keep it chunky. Spread it on the toast and add [¼ tsp chilli flakes].',
   ],
   storage: 'Half an avocado keeps a day in the fridge, with lime on the cut side and wrapped tight.',
   technique: 'Seasoning in layers: Salt and lime go into the avocado, chilli goes on top. Taste before it reaches the toast.',
-  up: 'Warm the chilli flakes in the oil for a few seconds, then spoon the red oil over.',
+  up: 'Warm the chilli flakes in a teaspoon of olive oil for a few seconds, then spoon the red oil over.',
   twist: 'Add a fried egg, or crumble feta and mint on top.',
 },
 {
   id: 'banana-pancakes', type: 'breakfast', title: 'Banana pancakes',
-  time: 20, pans: '1 pan', base: 1, keep: 2, freeze: true, field: '#a9dbe8', art: 'pancakes', tags: 'sweet',
+  time: 15, pans: '1 pan', base: 1, keep: 2, freeze: true, field: '#a9dbe8', art: 'pancakes', tags: 'sweet',
   ingredients: [
     '1 small ripe banana',
     '1 egg',
-    '50 ml milk',
     '50 g self-raising flour',
-    '¼ tsp cinnamon',
-    '1 pinch salt',
     '2 tsp butter',
-    '2 tbsp Greek yoghurt',
     '2 tsp honey',
   ],
   steps: [
-    'Mash the banana: Mash [1 small ripe banana] in a bowl until almost smooth. Beat in [1 egg] and [50 ml milk].',
-    'Mix the batter: Add [50 g self-raising flour], [¼ tsp cinnamon] and [1 pinch salt]. Stir until just mixed: lumps are fine. Rest it for 5 minutes.',
-    'Start the first batch: Melt [1 tsp butter] in a frying pan on medium-low heat. Drop in the batter, about two spoonfuls to a pancake, with space between them.',
-    'Cook and flip: Cook for 2 minutes, until bubbles open on top. Flip and cook for 1 minute more. Repeat with [1 tsp butter] and the rest of the batter.',
-    'Serve: Stack the pancakes. Top with [2 tbsp Greek yoghurt] and [2 tsp honey].',
+    'Mix the batter: Mash [1 small ripe banana] in a bowl. Beat in [1 egg], then stir in [50 g self-raising flour]. Lumps are fine.',
+    'Fry the pancakes: Melt [2 tsp butter] in a pan on medium-low heat. Drop in small pancakes, about two spoonfuls each. Cook for 2 minutes, until bubbles open on top.',
+    'Flip and serve: Flip them and cook for 1 minute more. Serve with [2 tsp honey].',
   ],
+  more: 'Fry in batches, with a little of the butter each time.',
   storage: 'Freeze them flat with baking paper in between, then toast them from frozen.',
   technique: 'Heat control: Medium-low, and wait for open bubbles before the flip. Dark outside and wet inside means the pan is too hot.',
   up: 'Fry thin banana slices in the butter first and pour the batter over them for a caramel side.',
@@ -206,35 +191,28 @@ const START = [
 /* ---- Meals ---- */
 {
   id: 'fajitas', type: 'meal', title: 'Chicken fajitas',
-  time: 30, pans: '1 pan', base: 2, keep: 2, freeze: true, field: '#ffa27f', art: 'fajitas', tags: 'mexican spicy smoky',
+  time: 25, pans: '1 pan', base: 2, keep: 2, freeze: true, field: '#ffa27f', art: 'fajitas', tags: 'mexican spicy smoky',
   ingredients: [
     '300 g chicken breast, in 1 cm strips',
-    '2 capsicums, different colours, in strips',
-    '1 red onion, in thick slices',
-    '2 cloves garlic, grated',
-    '2 tbsp rice bran oil',
-    '2 tsp cumin',
+    '2 capsicums, in strips',
+    '6 small flour wraps',
+    '100 g Greek yoghurt',
+    '1 lime',
+    '2 tbsp olive oil',
     '2 tsp smoked paprika',
     '½ tsp chilli flakes',
     '¾ tsp salt',
-    '1 lime',
-    '1 avocado',
-    '100 g Greek yoghurt',
-    '6 small flour wraps',
   ],
   steps: [
-    'Season the chicken: Toss [300 g chicken breast] with [1 tbsp rice bran oil], [2 cloves garlic], [2 tsp cumin], [2 tsp smoked paprika], [½ tsp chilli flakes] and [¾ tsp salt].',
-    'Char the vegetables: Get a large pan very hot with [1 tbsp rice bran oil]. Add [2 capsicums] and [1 red onion]. Cook for 6 minutes, stirring only twice, until charred at the edges. Tip them into a clean bowl.',
-    'Sear the chicken: Spread the chicken in the same hot pan in one layer. Leave it alone for 3 minutes. Turn it and cook for 3 minutes more, until no pink is left.',
-    'Bring it together: Return the vegetables to the pan, squeeze over [½ lime] and toss. Tip everything back into the bowl.',
-    'Make the toppings: Mix [100 g Greek yoghurt] with the juice of [½ lime] and a pinch of salt. Slice [1 avocado].',
-    'Warm the wraps: Wipe the pan. Warm [6 small flour wraps] one by one, a few seconds a side, and keep them in a clean towel.',
-    'Serve: Fill the wraps with chicken, vegetables, yoghurt and avocado.',
+    'Season the chicken: Toss [300 g chicken breast] with [1 tbsp olive oil], [2 tsp smoked paprika], [½ tsp chilli flakes] and [¾ tsp salt].',
+    'Char the capsicums: Heat [1 tbsp olive oil] in a large pan until very hot. Cook [2 capsicums] for 6 minutes, stirring only twice. Move them to a clean plate.',
+    'Fry the chicken: Spread it in the same pan in one layer. Leave it for 3 minutes. Turn it and cook for 3 minutes more, until no pink is left.',
+    'Fill the wraps: Squeeze [1 lime] over the chicken and capsicums. Warm [6 small flour wraps] and fill them, with [100 g Greek yoghurt] on top.',
   ],
-  more: 'Cook the vegetables and the chicken in batches. A crowded pan steams instead of charring.',
-  storage: 'Keep only the chicken and vegetables. Wraps, avocado and yoghurt go in fresh.',
+  more: 'Cook the capsicums and the chicken in batches. A crowded pan steams instead of charring.',
+  storage: 'Keep only the chicken and capsicums. Wraps and yoghurt go in fresh.',
   technique: 'High heat, hands off: Colour comes from contact. One layer, and no stirring until the underside is brown.',
-  up: 'Quick pickled onion: cover thin slices of red onion with vinegar, a pinch of salt and a little honey. Ready in ten minutes.',
+  up: 'Char a sliced onion with the capsicums, add cumin to the chicken, and serve with avocado.',
   twist: 'Swap the chicken for strips of pork or rump steak, or for roast pumpkin and black beans.',
 },
 {
@@ -243,30 +221,21 @@ const START = [
   ingredients: [
     '120 g sashimi-grade salmon or tuna',
     '75 g jasmine rice',
-    '150 ml water, for the rice',
     '½ avocado',
     '¼ cucumber',
-    '1 spring onion',
     '½ lemon',
     '1 tbsp soy sauce',
-    '1 tsp honey',
     '¼ tsp chilli flakes',
-    '1 tsp vinegar',
-    '1 tsp sesame seeds',
-    '1 pinch salt',
   ],
   steps: [
-    'Start the rice: Rinse [75 g jasmine rice] until the water is clear. Boil it in a small pot with [150 ml water] and [1 pinch salt]. Cover and cook on the lowest heat for 12 minutes.',
-    'Rest the rice: Take the pot off the heat. Leave the lid on for 10 minutes.',
-    'Mix the dressing: Stir [1 tbsp soy sauce], the juice of [½ lemon], [1 tsp honey] and [¼ tsp chilli flakes] in a small bowl.',
-    'Cut the vegetables: Slice [½ avocado], [¼ cucumber] and [1 spring onion].',
-    'Cool the rice: Stir [1 tsp vinegar] into the rice. Spread it in a bowl for 5 minutes: warm is good, hot is not.',
-    'Cut the fish last: Take [120 g sashimi-grade salmon or tuna] out of the fridge only now. Use a clean board and a sharp, clean knife. Cut 1.5 cm cubes.',
-    'Build and eat: Put the fish and vegetables on the rice. Pour over the dressing and add [1 tsp sesame seeds]. Eat straight away.',
+    'Cook the rice: Rinse [75 g jasmine rice] and bring it to the boil in [150 ml water]. Cover and cook on the lowest heat for 12 minutes. Then leave it off the heat, lid on, for 10 minutes.',
+    'Cool and slice: Spread the rice in a bowl and let it cool for 5 minutes. Slice [½ avocado] and [¼ cucumber].',
+    'Cut the fish last: Take [120 g sashimi-grade salmon or tuna] out of the fridge only now. Cut it into 1.5 cm cubes, with a clean knife on a clean board.',
+    'Serve: Put everything on the rice. Pour over [1 tbsp soy sauce] and the juice of [½ lemon], and add [¼ tsp chilli flakes]. Eat straight away.',
   ],
   storage: 'Buy the fish the day it is eaten and carry it home cold.',
   technique: 'Clean cuts: One long pull of the knife for each slice, no sawing. Cold fish cuts cleanest.',
-  up: 'Toast the sesame seeds in a dry pan for a minute or two, until they smell nutty.',
+  up: 'Stir a little honey into the soy sauce, and finish with toasted sesame seeds and spring onion.',
   twist: 'Swap the lemon for lime and add thin red onion and coriander.',
   check: [
     '“Sashimi grade” is the seller’s wording. Ask at the counter when the fish was cut and whether it is meant to be eaten raw.',
@@ -279,29 +248,24 @@ const START = [
   ingredients: [
     '2 rump steaks, about 180 g each',
     '500 g potatoes, peeled, in 3 cm pieces',
-    '2 courgettes, in thick slices',
-    '2 cloves garlic, crushed',
-    '½ lemon',
+    '60 g rocket',
     '40 g butter',
     '80 ml milk',
+    '½ lemon',
     '1 tbsp olive oil',
-    '1 tbsp rice bran oil',
     '1 tsp salt',
   ],
   steps: [
-    'Dry the steaks: Take [2 rump steaks] out of the fridge. Pat them very dry and season with [½ tsp salt].',
     'Boil the potatoes: Cover [500 g potatoes] with cold salted water and bring to the boil. Simmer for 15 minutes, until a knife slides through.',
-    'Fry the courgettes: Heat [1 tbsp olive oil] in a large pan on high heat. Fry [2 courgettes] for 6 minutes, turning once, until golden. Squeeze over [½ lemon] and set them aside.',
-    'Make the purée: Drain the potatoes and let them steam dry for a minute. Mash them with [30 g butter], [80 ml milk] and [½ tsp salt] until smooth. Cover to keep warm.',
-    'Sear the steaks: Heat [1 tbsp rice bran oil] in the pan until it just smokes. Lay the steaks in and cook for 3 minutes without moving them. Turn and cook for 2 minutes more for medium-rare.',
-    'Baste: Lower the heat. Add [10 g butter] and [2 cloves garlic]. Spoon the foaming butter over the steaks for 1 minute.',
-    'Rest and slice: Rest the steaks on a warm plate for 5 minutes. Slice across the grain and spoon the juices over the purée.',
+    'Mash them: Drain the potatoes. Mash with [40 g butter], [80 ml milk] and [½ tsp salt] until smooth. Cover to keep warm.',
+    'Sear the steaks: Pat [2 rump steaks] dry and season with [½ tsp salt]. Cook in a very hot pan with [1 tbsp olive oil] for 3 minutes. Turn and cook for 3 minutes more, for medium-rare.',
+    'Rest and serve: Rest the steaks for 5 minutes, then slice. Serve with the purée and [60 g rocket], and squeeze over [½ lemon].',
   ],
   more: 'Sear the steaks two at a time, and let the pan get hot again in between.',
-  storage: 'Cold sliced steak is best in a wrap or salad: reheating overcooks it. The purée freezes well on the day it is made.',
+  storage: 'Cold sliced steak is best in a wrap or salad: reheating overcooks it. The purée freezes well on the day it is made. Rocket goes in fresh.',
   technique: 'Dry first, rest after: Dry meat browns, wet meat steams. Resting keeps the juices in the steak and off the board.',
-  up: 'Push the potatoes through a sieve and beat in the butter cold, for a silky purée.',
-  twist: 'Swap the lemon courgettes for tomatoes blistered in the pan with vinegar, or spoon pesto over the steak.',
+  up: 'For the last minute, lower the heat, add a little butter and a crushed clove of garlic, and spoon the foam over the steaks.',
+  twist: 'Swap the rocket for courgettes fried until golden, or spoon pesto over the steak.',
   check: [
     'Times are for steaks about 2 cm thick. Thinner steaks need one or two minutes less in total.',
     'If the label says tenderised (blade or needle), cook the steak right through, with no pink.',
@@ -309,33 +273,26 @@ const START = [
 },
 {
   id: 'tomato-bacon-pasta', type: 'meal', title: 'Spicy tomato pasta with crisp bacon',
-  time: 30, pans: '1 pan, 1 pot', base: 2, keep: 2, freeze: true, field: '#ffe083', art: 'tomatoPasta', tags: 'italian spicy smoky crispy arrabbiata amatriciana',
+  time: 25, pans: '1 pan, 1 pot', base: 2, keep: 2, freeze: true, field: '#ffe083', art: 'tomatoPasta', tags: 'italian spicy smoky crispy arrabbiata amatriciana',
   ingredients: [
     '200 g pasta, such as spaghetti',
-    '120 g streaky bacon',
-    '1 onion, finely chopped',
-    '3 cloves garlic, sliced',
-    '1 tsp chilli flakes',
-    '1 tbsp tomato paste',
+    '120 g streaky bacon, in strips',
     '1 can chopped tomatoes',
-    '1 tsp vinegar',
-    '1 tsp honey',
     '100 g baby spinach',
+    '3 cloves garlic, sliced',
     '30 g parmesan, grated',
+    '1 tsp chilli flakes',
   ],
   steps: [
-    'Crisp the bacon: Lay [120 g streaky bacon] in a cold pan. Cook on medium heat for 8 minutes, turning twice, until crisp. Move it to paper towel and leave a thin layer of fat in the pan.',
-    'Boil the water: Meanwhile, bring a large pot of well-salted water to the boil.',
-    'Start the sauce: Cook [1 onion] in the bacon fat for 5 minutes, until soft. Add [3 cloves garlic], [1 tsp chilli flakes] and [1 tbsp tomato paste] and stir for a minute.',
-    'Simmer: Add [1 can chopped tomatoes], [1 tsp vinegar] and [1 tsp honey]. Simmer for 10 minutes, until thick.',
-    'Cook the pasta: Boil [200 g pasta] for 9 minutes, or a minute less than the packet says. Save a cup of the water, then drain.',
-    'Toss: Add the pasta, [100 g baby spinach] and a splash of the pasta water to the sauce. Toss until glossy.',
-    'Serve: Crumble the bacon on top and finish with [30 g parmesan].',
+    'Crisp the bacon: Put [120 g streaky bacon] in a cold pan. Cook on medium heat for 8 minutes, stirring, until crisp. Take it out and leave the fat in the pan.',
+    'Simmer the sauce: Fry [3 cloves garlic] and [1 tsp chilli flakes] in the fat for a few seconds. Add [1 can chopped tomatoes] and simmer for 10 minutes, until thick.',
+    'Boil the pasta: Meanwhile, boil [200 g pasta] in salted water for 9 minutes, or as the packet says.',
+    'Toss: Save a cup of the pasta water and drain the pasta. Stir it into the sauce with [100 g baby spinach] and a splash of the water. Top with the bacon and [30 g parmesan].',
   ],
   more: 'Crisp the bacon in two batches, and use the widest pan for the sauce.',
   storage: 'The sauce freezes best without the pasta. Keep the bacon apart and add it at the end.',
   technique: 'Cold-pan bacon: Starting cold melts the fat slowly, so the bacon goes crisp instead of burnt.',
-  up: 'Fry a handful of breadcrumbs in a little bacon fat for a crunchy top.',
+  up: 'Cook a chopped onion in the bacon fat before the garlic, until soft and sweet.',
   twist: 'Swap the bacon for olives and capers, or for fried courgette and lemon zest.',
 },
 {
@@ -343,27 +300,21 @@ const START = [
   time: 20, pans: '1 pan, 1 pot', base: 2, keep: 2, field: '#d8c3f2', art: 'pestoPasta', tags: 'italian fresh quick vegetarian',
   ingredients: [
     '200 g pasta, such as penne',
-    '95 g basil pesto',
     '2 courgettes, in half-moons',
-    '1 can cannellini beans',
-    '100 g frozen peas',
+    '1 can cannellini beans, drained and rinsed',
+    '95 g basil pesto',
     '½ lemon',
     '1 tbsp olive oil',
-    '¼ tsp chilli flakes',
-    '30 g parmesan, grated',
   ],
   steps: [
-    'Boil the water: Bring a large pot of well-salted water to the boil.',
-    'Fry the courgettes: Heat [1 tbsp olive oil] in a wide pan on high heat. Fry [2 courgettes] for 6 minutes, turning twice, until golden. Add [¼ tsp chilli flakes].',
-    'Cook the pasta: Boil [200 g pasta] for 9 minutes, or a minute less than the packet says. Add [100 g frozen peas] for the last two minutes.',
-    'Warm the beans: Drain and rinse [1 can cannellini beans]. Stir them into the courgettes until hot.',
-    'Toss off the heat: Save a cup of the pasta water, then drain. Off the heat, toss everything with [95 g basil pesto], the juice of [½ lemon] and a splash of the water.',
-    'Serve: Finish with [30 g parmesan] and black pepper.',
+    'Boil the pasta: Boil [200 g pasta] in salted water for 9 minutes, or as the packet says.',
+    'Fry the courgettes: Meanwhile, fry [2 courgettes] in [1 tbsp olive oil] on high heat for 6 minutes, turning twice, until golden. Stir in [1 can cannellini beans] and turn off the heat.',
+    'Toss: Save a cup of the pasta water and drain the pasta. Stir it into the pan with [95 g basil pesto], the juice of [½ lemon] and a splash of the water.',
   ],
   more: 'Fry the courgettes in batches, so they brown instead of going soft.',
   storage: 'Good cold, as a salad, with extra lemon. In the freezer the courgettes turn watery.',
   technique: 'Pesto off the heat: Heat turns basil brown and bitter. Pasta water, not more oil, makes the sauce creamy.',
-  up: 'Make the pesto: basil, nuts, garlic, parmesan, olive oil and lemon, crushed by hand.',
+  up: 'Finish with parmesan and chilli flakes. After that, make the pesto by hand: basil, nuts, garlic, parmesan, olive oil and lemon.',
   twist: 'Use sun-dried tomato pesto with capsicum, or add crisp bacon.',
 },
 {
@@ -372,255 +323,195 @@ const START = [
   ingredients: [
     '300 g pork mince',
     '140 g egg noodles, dried',
+    '200 g cabbage, shredded',
+    '1 capsicum, in strips',
     '4 tbsp sweet chilli sauce',
     '2 tbsp soy sauce',
-    '1 tbsp vinegar',
-    '½ tsp chilli flakes',
-    '3 cloves garlic, grated',
-    '15 g ginger, grated',
-    '1 capsicum, in strips',
-    '1 carrot, in thin sticks',
-    '200 g cabbage, shredded',
-    '2 spring onions, sliced',
     '1 lime',
-    '1 tbsp rice bran oil',
+    '1 tbsp olive oil',
   ],
   steps: [
-    'Mix the sauce: Stir [4 tbsp sweet chilli sauce], [2 tbsp soy sauce], [1 tbsp vinegar] and [½ tsp chilli flakes] in a small bowl.',
     'Cook the noodles: Boil [140 g egg noodles] for 4 minutes, or as the packet says. Drain and rinse with cold water.',
-    'Brown the pork: Heat [1 tbsp rice bran oil] in a large pan on high heat. Press in [300 g pork mince] and leave it for 4 minutes. Break it up and cook for 3 minutes more, until crisp, with no pink left.',
-    'Add the flavour: Stir in [3 cloves garlic] and [15 g ginger] until it smells good, about half a minute.',
-    'Fry the vegetables: Add [1 carrot], [1 capsicum] and [200 g cabbage]. Stir-fry for 3 minutes. They should stay crunchy.',
-    'Toss: Add the noodles and the sauce. Toss for 2 minutes, until sticky and glossy.',
-    'Serve: Top with [2 spring onions] and the juice of [1 lime].',
+    'Crisp the pork: Heat [1 tbsp olive oil] in a large pan on high heat. Press in [300 g pork mince] and leave it for 4 minutes. Break it up and cook for 3 minutes more, until no pink is left.',
+    'Add the vegetables: Stir in [200 g cabbage] and [1 capsicum] and fry for 3 minutes. They should stay crunchy.',
+    'Toss: Add the noodles, [4 tbsp sweet chilli sauce] and [2 tbsp soy sauce]. Toss for 2 minutes, until sticky. Squeeze over [1 lime].',
   ],
   more: 'Brown the pork in two batches, and fry the vegetables in two batches as well.',
   storage: 'Reheat in a hot pan with a splash of water, until steaming.',
   technique: 'Browning mince: Press it flat and wait. The crisp brown crust is where the flavour is.',
-  up: 'Let the sauce bubble against the bare pan for a few seconds before tossing. It caramelises.',
+  up: 'Once the pork is brown, stir in grated garlic and ginger. Finish with spring onion.',
   twist: 'Serve it Vietnamese style: cold noodles, hot pork, cucumber, mint and extra lime.',
 },
 {
   id: 'butter-chicken', type: 'meal', title: 'Butter chicken',
-  time: 40, pans: '1 pan, 1 pot', base: 4, keep: 2, freeze: true, field: '#93d5b4', art: 'butterChicken', tags: 'indian curry creamy spicy rice',
+  time: 35, pans: '1 pan, 1 pot', base: 4, keep: 2, freeze: true, field: '#93d5b4', art: 'butterChicken', tags: 'indian curry creamy spicy rice',
   ingredients: [
     '600 g boneless chicken thighs, in 3 cm pieces',
-    '120 g Greek yoghurt',
-    '1 lemon',
-    '4 cloves garlic, grated',
-    '20 g ginger, grated',
-    '4 tsp garam masala',
-    '2 tsp cumin',
-    '2 tsp smoked paprika',
-    '1 tsp turmeric',
-    '1 tsp chilli flakes',
-    '2 tsp salt',
-    '1 tbsp rice bran oil',
-    '60 g butter',
-    '1 large onion, finely chopped',
-    '2 tbsp tomato paste',
+    '300 g jasmine rice',
     '1 can chopped tomatoes',
-    '1 tbsp honey',
     '150 ml cream',
     '120 g baby spinach',
-    '300 g jasmine rice',
-    '540 ml water, for the rice',
+    '50 g butter',
+    '4 cloves garlic, grated',
+    '4 tsp garam masala',
+    '2 tsp smoked paprika',
+    '1 tsp chilli flakes',
+    '1½ tsp salt',
   ],
   steps: [
-    'Coat the chicken: Mix [600 g boneless chicken thighs] with [120 g Greek yoghurt], the juice of [½ lemon], [2 tsp garam masala], [1 tsp turmeric], [1 tsp chilli flakes] and [1 tsp salt].',
-    'Start the rice: Rinse [300 g jasmine rice]. Boil it with [540 ml water], cover, and cook on the lowest heat for 12 minutes. Then rest it off the heat with the lid on.',
-    'Sear the chicken: Heat [1 tbsp rice bran oil] in a wide pan on high heat. Add the chicken in one layer and cook for 3 minutes. Turn and cook for 3 minutes more, until charred in spots. Take it out.',
-    'Soften the onion: Lower to medium heat. Melt [40 g butter] and cook [1 large onion] for 6 minutes, until golden.',
-    'Wake up the spices: Add [4 cloves garlic], [20 g ginger], [2 tbsp tomato paste], [2 tsp garam masala], [2 tsp cumin] and [2 tsp smoked paprika]. Stir for a minute, until it smells toasted.',
-    'Simmer the sauce: Add [1 can chopped tomatoes], [1 tbsp honey] and [1 tsp salt]. Simmer for 8 minutes, until thick and dark.',
-    'Finish the chicken: Stir in [150 ml cream] and the chicken with its juices. Simmer gently for 6 minutes, until cooked through and piping hot.',
-    'Make it glossy: Off the heat, stir in [120 g baby spinach], [20 g butter] and the juice of [½ lemon]. Serve with the rice.',
+    'Start the rice: Rinse [300 g jasmine rice] and bring it to the boil in [540 ml water]. Cover and cook on the lowest heat for 12 minutes. Then leave it off the heat, lid on.',
+    'Brown the chicken: Melt [50 g butter] in a wide pan on medium-high heat. Add [600 g boneless chicken thighs] and [1½ tsp salt]. Cook for 7 minutes, turning once, until golden.',
+    'Wake up the spices: Add [4 cloves garlic], [4 tsp garam masala], [2 tsp smoked paprika] and [1 tsp chilli flakes]. Stir for a minute, until it smells toasted.',
+    'Simmer: Add [1 can chopped tomatoes] and [150 ml cream]. Simmer for 12 minutes, until thick and the chicken is cooked through. Stir in [120 g baby spinach] and serve with the rice.',
   ],
-  more: 'Sear the chicken in two or three batches, so it chars.',
+  more: 'Brown the chicken in two or three batches, so it colours.',
   storage: 'Freeze the curry and the rice in separate boxes, one portion each.',
   technique: 'Waking up spices: A minute in hot butter brings out their oils. Stir all the time and add the tomatoes before they burn.',
-  up: 'Blend the sauce before the cream goes in, for a smooth restaurant texture.',
+  up: 'Coat the chicken in yoghurt, lemon and half of the spices before it goes in the pan. Finish the sauce with a spoonful of honey.',
   twist: 'Swap the chicken for roast pumpkin and chickpeas.',
 },
 {
   id: 'tandoori-chicken', type: 'meal', title: 'Tandoori-style chicken with mango and yoghurt',
-  time: 40, pans: '1 tray', base: 2, keep: 2, freeze: true, field: '#f7a8c6', art: 'tandoori', tags: 'indian spicy fresh smoky grill',
+  time: 35, pans: '1 tray', base: 2, keep: 2, freeze: true, field: '#f7a8c6', art: 'tandoori', tags: 'indian spicy fresh smoky grill',
   ingredients: [
     '350 g boneless chicken thighs',
     '200 g Greek yoghurt',
+    '4 small flour wraps',
+    '1 mango, diced',
+    '½ cucumber, diced',
     '1 lemon',
     '2 cloves garlic, grated',
-    '10 g ginger, grated',
-    '1 tbsp rice bran oil',
     '2 tsp garam masala',
     '2 tsp smoked paprika',
-    '1 tsp cumin',
-    '½ tsp turmeric',
     '½ tsp chilli flakes',
-    '1¼ tsp salt',
-    '1 mango',
-    '½ cucumber',
-    '½ red onion',
-    '4 small flour wraps',
+    '1 tsp salt',
   ],
   steps: [
-    'Heat the grill: Set the oven grill to high, about 240 °C, with a rack in the upper third. Line a tray with foil.',
-    'Mix the marinade: In a bowl, mix [100 g Greek yoghurt], the juice of [½ lemon], [2 cloves garlic], [10 g ginger], [1 tbsp rice bran oil] and [1 tsp salt].',
-    'Coat the chicken: Stir in [2 tsp garam masala], [2 tsp smoked paprika], [1 tsp cumin], [½ tsp turmeric] and [½ tsp chilli flakes]. Coat [350 g boneless chicken thighs] and leave for 10 minutes.',
-    'Grill the chicken: Lay it flat on the tray and grill for 9 minutes, until charred in spots. Turn it and grill for 7 minutes more. Cut one open: no pink, clear juices.',
-    'Make the salsa: Dice [1 mango], [½ cucumber] and [½ red onion]. Add the juice of [½ lemon] and [¼ tsp salt].',
-    'Rest and warm: Rest the chicken for 5 minutes. Warm [4 small flour wraps] on the tray in the switched-off oven.',
-    'Serve: Slice the chicken. Pile it on the wraps with the mango salsa and [100 g Greek yoghurt].',
+    'Coat the chicken: Heat the oven grill to high. Mix [100 g Greek yoghurt], the juice of [½ lemon], [2 cloves garlic], [2 tsp garam masala], [2 tsp smoked paprika], [½ tsp chilli flakes] and [1 tsp salt]. Coat [350 g boneless chicken thighs].',
+    'Grill it: Lay the chicken flat on a tray lined with foil. Grill for 9 minutes, until charred in spots. Turn it and grill for 7 minutes more. Cut one open: no pink, clear juices.',
+    'Rest and mix: Rest the chicken for 5 minutes. Mix [1 mango] and [½ cucumber] with the juice of [½ lemon].',
+    'Serve: Slice the chicken. Put it on [4 small flour wraps] with the mango and [100 g Greek yoghurt].',
   ],
   more: 'Use two trays, or grill in two rounds. The pieces must not touch.',
   air: 'Air fryer instead of the grill: 200 °C for 12–14 minutes, turning once. Cut one open: no pink, clear juices.',
-  storage: 'Good cold in a wrap. Keep the salsa and the yoghurt apart from the chicken.',
+  storage: 'Good cold in a wrap. Keep the mango and the yoghurt apart from the chicken.',
   technique: 'Charring under the grill: Dry heat close to the element gives the tandoor look. Wipe off thick blobs of marinade, so it browns instead of steaming.',
-  up: 'Coat the chicken in the morning and leave it in the fridge until dinner.',
+  up: 'Coat the chicken in the morning and leave it covered in the fridge until dinner.',
   twist: 'Mango is imported. From January to March, use NZ peaches or nectarines.',
   check: ['Grills differ a lot. Look after seven minutes the first time.'],
 },
 {
   id: 'salmorejo', type: 'meal', title: 'Salmorejo with egg and crispy bacon',
-  time: 30, pans: '1 pan, 1 pot', base: 2, keep: 2, field: '#abd9f2', art: 'salmorejo', tags: 'spanish cold soup fresh creamy tomato prosciutto summer garlicky',
+  time: 25, pans: '1 pan, 1 pot', base: 2, keep: 2, field: '#abd9f2', art: 'salmorejo', tags: 'spanish cold soup fresh creamy tomato prosciutto summer garlicky',
   ingredients: [
     '500 g ripe tomatoes',
     '100 g white bread, a day old, no crust',
-    '50 ml olive oil, extra virgin',
-    '½ clove garlic',
-    '1 tsp salt',
-    '1 tsp vinegar',
     '4 eggs',
     '80 g streaky bacon, or prosciutto',
-    '2 slices sourdough, to serve',
+    '½ clove garlic',
+    '50 ml olive oil, extra virgin',
+    '1 tsp vinegar',
+    '1 tsp salt',
   ],
   steps: [
     'Boil the eggs: Lower [4 eggs] into boiling water and cook for 9 minutes. Cool them in cold water, then peel and chop.',
-    'Blend the tomatoes: Blend [500 g ripe tomatoes] until smooth. Push them through a sieve to remove skin and seeds.',
-    'Soak the bread: Tear [100 g white bread] into the tomato and leave it for 5 minutes.',
-    'Blend it creamy: Add [½ clove garlic], [1 tsp salt] and [1 tsp vinegar] and blend for 2 minutes. Keep the blender running and pour in [50 ml olive oil] in a thin stream, until thick and pale orange.',
-    'Chill: Put the salmorejo in the fridge while the toppings get ready, or for 30 minutes if there is time.',
-    'Crisp the bacon: Lay [80 g streaky bacon] in a cold pan. Cook on medium heat for 8 minutes, turning twice, until crisp. Crumble it.',
-    'Serve cold: Toast [2 slices sourdough]. Pour the salmorejo into bowls and top with the egg and the bacon.',
+    'Blend the soup: Blend [500 g ripe tomatoes], [100 g white bread], [½ clove garlic], [1 tsp vinegar] and [1 tsp salt] until very smooth.',
+    'Make it creamy: Keep the blender running and pour in [50 ml olive oil] in a thin stream. Put the soup in the fridge.',
+    'Crisp the bacon: Put [80 g streaky bacon] in a cold pan. Cook on medium heat for 8 minutes, turning twice, until crisp. Crumble it over the soup, with the egg.',
   ],
   more: 'Blend in two rounds if the jug is more than half full.',
   storage: 'Keep the salmorejo, the egg and the bacon in separate boxes. Do not freeze it.',
   technique: 'Emulsion: Oil in a thin stream, with the blender running, turns the soup creamy and pale. Poured in at once, it splits.',
-  up: 'Make it the day before: a night in the fridge rounds off the garlic.',
+  up: 'Push the soup through a sieve for a silky texture, and make it the day before: a night in the fridge rounds off the garlic.',
   twist: 'Swap a quarter of the tomatoes for roast capsicum: sweeter and smokier.',
   check: ['It needs a blender or a stick blender. With only a grater and a whisk it works, but stays rough.'],
 },
 {
   id: 'pumpkin-couscous', type: 'meal', title: 'Roast pumpkin couscous with spiced chicken',
-  time: 40, pans: '1 pan, 1 tray', base: 2, keep: 2, field: '#c4b2ec', art: 'couscous', tags: 'peppers lemon herbs moroccan smoky fresh',
+  time: 40, pans: '1 tray', base: 2, keep: 2, field: '#c4b2ec', art: 'couscous', tags: 'peppers lemon herbs moroccan smoky fresh',
   ingredients: [
+    '300 g chicken breast, in 2 cm cubes',
     '400 g pumpkin, peeled, in 2 cm cubes',
     '1 capsicum, in 2 cm pieces',
-    '300 g chicken breast, in 2 cm cubes',
     '150 g couscous',
-    '190 ml water, boiling',
-    '3 tbsp olive oil',
-    '2 cloves garlic, grated',
-    '2 tsp cumin',
-    '1 tsp smoked paprika',
-    '½ tsp chilli flakes',
-    '¼ tsp cinnamon',
-    '1½ tsp salt',
     '1 lemon',
     '20 g fresh herbs, such as parsley, coriander or mint',
+    '2 tbsp olive oil',
+    '2 tsp smoked paprika',
+    '½ tsp chilli flakes',
+    '1½ tsp salt',
   ],
   steps: [
-    'Heat the oven: Set the oven to 220 °C, fan bake.',
-    'Roast the vegetables: On a tray, toss [400 g pumpkin] and [1 capsicum] with [1 tbsp olive oil], [1 tsp cumin] and [½ tsp salt]. Spread them out and roast for 25 minutes, until browned at the edges.',
-    'Season the chicken: Toss [300 g chicken breast] with [1 tbsp olive oil], [2 cloves garlic], [1 tsp cumin], [1 tsp smoked paprika], [½ tsp chilli flakes], [¼ tsp cinnamon] and [½ tsp salt].',
-    'Soak the couscous: Put [150 g couscous], [1 tbsp olive oil] and [½ tsp salt] in a bowl. Pour over [190 ml water], just boiled. Cover for 5 minutes.',
-    'Sear the chicken: Cook the chicken in a hot pan for 4 minutes without moving it. Turn and cook for 3 minutes more, until no pink is left.',
-    'Fluff the couscous: Fluff it with a fork. Add the zest and juice of [1 lemon] and [20 g fresh herbs].',
-    'Serve: Fold in the pumpkin and capsicum, and put the chicken on top.',
+    'Roast the vegetables: Heat the oven to 220 °C, fan bake. On a tray, toss [400 g pumpkin] and [1 capsicum] with [1 tbsp olive oil] and [½ tsp salt]. Roast for 15 minutes.',
+    'Add the chicken: Toss [300 g chicken breast] with [1 tbsp olive oil], [2 tsp smoked paprika], [½ tsp chilli flakes] and [½ tsp salt]. Add it to the tray and roast for 12 minutes more, until no pink is left.',
+    'Soak the couscous: Pour [190 ml water], just boiled, over [150 g couscous] and [½ tsp salt]. Cover for 5 minutes, then fluff it with a fork.',
+    'Mix and serve: Stir the juice of [1 lemon] and [20 g fresh herbs] into the couscous. Put everything from the tray on top.',
   ],
-  more: 'Use two trays for the vegetables and two batches for the chicken.',
-  air: 'Air fryer for the pumpkin and capsicum: 200 °C for 15–18 minutes, shaking twice.',
+  more: 'Use two trays. A full tray steams instead of browning.',
+  air: 'Air fryer instead of the oven, in two rounds at 200 °C: the vegetables for 15–18 minutes, shaking twice, then the chicken for 8–10 minutes, until no pink is left.',
   storage: 'Good cold. Leftover roast pumpkin also goes well in a salad or with pasta.',
   technique: 'Roasting with space: One layer with gaps browns. A full tray steams.',
-  up: 'Add a spoonful of yoghurt with lemon and a pinch of cumin on the side.',
+  up: 'Add cumin and a pinch of cinnamon to the chicken, and serve with a spoonful of lemony yoghurt.',
   twist: 'Roast a can of chickpeas on the tray instead of the chicken, or use kūmara when pumpkin is dear.',
 },
 
 /* ---- To try ---- */
 {
   id: 'vindaloo', type: 'meal', trial: true, title: 'Hot and tangy vindaloo-style curry',
-  time: 40, pans: '1 pan, 1 pot', base: 2, keep: 2, freeze: true, field: '#ffbd57', art: 'vindaloo', tags: 'indian pork spicy acidic garlicky rice',
+  time: 35, pans: '1 pan, 1 pot', base: 2, keep: 2, freeze: true, field: '#ffbd57', art: 'vindaloo', tags: 'indian pork spicy acidic garlicky rice',
   ingredients: [
-    '300 g pork loin, in 2 cm cubes',
-    '3 tbsp vinegar',
-    '4 cloves garlic, grated',
-    '15 g ginger, grated',
-    '2 tsp cumin',
-    '2 tsp smoked paprika',
-    '1½ tsp chilli flakes',
-    '1 tsp garam masala',
-    '½ tsp turmeric',
-    '¼ tsp cinnamon',
-    '½ tsp black pepper',
-    '1 tsp salt',
-    '2 tbsp rice bran oil',
-    '1 onion, sliced',
-    '2 tbsp tomato paste',
-    '200 g potatoes, in 1.5 cm cubes',
-    '2 tsp honey',
-    '250 ml water, for the sauce',
-    '100 g baby spinach',
+    '300 g pork mince',
     '150 g jasmine rice',
-    '280 ml water, for the rice',
+    '1 can chopped tomatoes',
+    '1 onion, sliced',
+    '100 g baby spinach',
+    '4 cloves garlic, grated',
+    '1 tbsp olive oil',
+    '2 tsp garam masala',
+    '1½ tsp chilli flakes',
+    '2 tbsp vinegar',
+    '1 tsp salt',
   ],
   steps: [
-    'Mix the spices: In a bowl, mix [2 tsp cumin], [2 tsp smoked paprika], [1½ tsp chilli flakes], [1 tsp garam masala], [½ tsp turmeric], [¼ tsp cinnamon], [½ tsp black pepper] and [1 tsp salt].',
-    'Make the paste: Stir in [3 tbsp vinegar], [4 cloves garlic] and [15 g ginger]. Coat [300 g pork loin] with half of the paste.',
-    'Start the rice: Rinse [150 g jasmine rice]. Boil it with [280 ml water], cover, and cook on the lowest heat for 12 minutes. Then rest it off the heat with the lid on.',
-    'Brown the pork: Heat [1 tbsp rice bran oil] in a deep pan on high heat. Brown the pork for 4 minutes, turning once. Take it out: it finishes later.',
-    'Brown the onion: Add [1 tbsp rice bran oil] and [1 onion]. Cook on medium heat for 6 minutes, until golden.',
-    'Fry the paste: Add the rest of the paste and [2 tbsp tomato paste]. Stir for 2 minutes, until the oil splits out at the edges.',
-    'Simmer the potatoes: Add [200 g potatoes], [250 ml water] and [2 tsp honey]. Cover and simmer for 12 minutes, until tender.',
-    'Finish the pork: Return the pork with its juices. Simmer gently for 5 minutes, until cooked right through.',
-    'Serve: Stir in [100 g baby spinach]. Taste, and add a splash of vinegar for more tang. Serve with the rice.',
+    'Start the rice: Rinse [150 g jasmine rice] and bring it to the boil in [280 ml water]. Cover and cook on the lowest heat for 12 minutes. Then leave it off the heat, lid on.',
+    'Brown the pork: Heat [1 tbsp olive oil] in a wide pan on high heat. Cook [300 g pork mince] and [1 onion] for 8 minutes, stirring now and then, until brown.',
+    'Wake up the spices: Add [4 cloves garlic], [2 tsp garam masala], [1½ tsp chilli flakes] and [1 tsp salt]. Stir for a minute, until it smells toasted.',
+    'Simmer: Add [1 can chopped tomatoes] and [2 tbsp vinegar]. Simmer for 12 minutes, until thick. Stir in [100 g baby spinach] and serve with the rice.',
   ],
   more: 'Brown the pork in batches.',
-  storage: 'Tastes better the next day. Leave the potatoes out of frozen portions: they turn grainy.',
-  technique: 'Frying the paste: Cook it until the oil splits out at the edges. That is when the raw taste of spice and vinegar is gone.',
-  up: 'Toast whole cumin and mustard seeds and grind them for the paste.',
-  twist: 'Swap the pork for chicken thighs, or for pumpkin and chickpeas.',
+  storage: 'Tastes better the next day. Freeze the curry and the rice in separate boxes, one portion each.',
+  technique: 'Balancing sour: Vinegar softens as it simmers, so taste at the end. Flat needs salt, dull needs a splash of vinegar, too sharp needs a little honey.',
+  up: 'Add grated ginger with the garlic, and small cubes of potato with the tomatoes.',
+  twist: 'Swap the pork for chicken thighs in small pieces, or for pumpkin and chickpeas.',
   check: [
-    'Classic vindaloo marinates pork shoulder for hours. This quick version uses pork loin, which dries out if it boils hard.',
     'The chilli is a guess at “hot”. Start with 1 teaspoon for two portions if unsure.',
+    'Classic vindaloo marinates pork shoulder for hours. This quick version uses mince.',
   ],
 },
 {
   id: 'lemon-chicken', type: 'meal', trial: true, title: 'Crispy lemon chicken with potatoes and rocket',
-  time: 40, pans: '1 pan, 1 pot', base: 2, keep: 2, field: '#ffe75e', art: 'lemonChicken', tags: 'italian crispy acidic fresh garlicky',
+  time: 40, pans: '1 tray', base: 2, keep: 2, field: '#ffe75e', art: 'lemonChicken', tags: 'italian crispy acidic fresh garlicky',
   ingredients: [
     '4 bone-in chicken thighs, skin on',
     '400 g small potatoes, in 2 cm pieces',
-    '1 lemon',
-    '4 cloves garlic, crushed',
-    '½ tsp chilli flakes',
     '60 g rocket',
-    '3 tsp olive oil',
+    '1 lemon',
+    '4 cloves garlic, whole, skin on',
+    '1 tbsp olive oil',
+    '½ tsp chilli flakes',
     '1¼ tsp salt',
   ],
   steps: [
-    'Dry the skin: Pat [4 bone-in chicken thighs] very dry. Season with [1 tsp salt] and black pepper.',
-    'Start in a cold pan: Put [1 tsp olive oil] and the chicken, skin side down, in a cold heavy pan. Turn to medium heat and cook for 15 minutes without moving it, until the skin is deep golden.',
-    'Boil the potatoes: Meanwhile, boil [400 g small potatoes] in salted water for 8 minutes, until almost tender. Drain and let them steam dry.',
-    'Turn and add: Turn the chicken. Tuck the potatoes and [4 cloves garlic] into the fat around it. Cook for 15 minutes, turning the potatoes now and then.',
-    'Check the chicken: Cut into the thickest part, next to the bone. Clear juices and no pink means done. If not, give it 5 minutes more.',
-    'Make the lemon juices: Lift out the chicken, skin side up. Add the juice of [½ lemon] and [½ tsp chilli flakes] to the pan and scrape up the brown bits.',
-    'Serve: Dress [60 g rocket] with the juice of [½ lemon], [2 tsp olive oil] and [¼ tsp salt]. Spoon the pan juices around the chicken, not on the skin.',
+    'Fill the tray: Heat the oven to 220 °C, fan bake. On a tray, toss [400 g small potatoes] and [4 cloves garlic] with [1 tbsp olive oil] and [½ tsp salt].',
+    'Season the chicken: Pat [4 bone-in chicken thighs] very dry. Season with [¾ tsp salt] and [½ tsp chilli flakes]. Lay them on the tray, skin side up.',
+    'Roast: Roast for 30 minutes, until the skin is golden and crisp. Cut next to the bone: clear juices, no pink. If not, give it 5 minutes more.',
+    'Serve: Squeeze [1 lemon] over the potatoes and [60 g rocket]. Keep it off the chicken skin, so it stays crisp.',
   ],
-  more: 'Use two pans. The skin only crisps when every piece lies flat.',
+  more: 'Use two trays. The skin only crisps with space around every piece.',
   air: 'Air fryer: chicken skin side up at 200 °C for 22–25 minutes, potatoes for 18–20 minutes. Check next to the bone: clear juices, no pink.',
   storage: 'The skin softens in the fridge: heat one portion under the grill until steaming and crisp. Rocket goes in fresh.',
-  technique: 'Cold-pan skin: The fat melts slowly and fries the skin from below. It lets go of the pan by itself when it is crisp.',
-  up: 'Salt the chicken a few hours ahead and keep it covered at the bottom of the fridge. Pat it dry again before the pan: more crunch.',
+  technique: 'Crisp skin: Dry skin and dry heat. Pat off every drop, give each piece space, and keep the lemon for the end.',
+  up: 'Salt the chicken a few hours ahead and keep it covered at the bottom of the fridge. Pat it dry again before the oven: more crunch.',
   twist: 'Swap the lemon and rocket for lime, smoked paprika and a coriander and cabbage salad.',
   check: ['Thighs vary a lot in size. Go by the colour and the juices, not only by the clock.'],
 },
@@ -779,10 +670,16 @@ function addBrackets(line, ingredients) {
 }
 
 /* ===== 4. Cost: only what the recipe uses, not whole packs ===== */
+const ownWord = w => new RegExp(`\\b${w}\\b`); // "salt" is not "salted nuts", "water" is not "watermelon"
+function itemOf(name) {
+  const n = plain(name); let item = null, size = 0;
+  for (const p of PRICES) for (const w of p[0]) if (w.length > size && (p[1] === 'At home' ? ownWord(w).test(n) : n.includes(w))) { item = p; size = w.length; }
+  return item;
+}
+// Oil, spices, salt, pepper and vinegar: shown together on one line
+const isBasic = i => { const p = itemOf(i.name); return !!p && (p[1] === 'At home' || p[1] === 'Spices' || p[0].some(w => /\boil$/.test(w))); };
 function priceOf(i) {
-  const name = plain(i.name);
-  let item = null, size = 0;
-  for (const p of PRICES) for (const w of p[0]) if (w.length > size && name.includes(w)) { item = p; size = w.length; }
+  const item = itemOf(i.name);
   if (!item) return null;
   const [, , price, pack, unit, each, spoonful] = item;
   if (!price || i.q == null || i.u === 'pinch') return 0;
@@ -906,19 +803,18 @@ const ART = (() => {
         + [[-32, -4, 20, '#d8301f'], [-25, 7, -14, '#ffb21c'], [-17, -7, 8, '#4d9a35'], [18, 8, 14, '#d8301f'], [25, -6, -16, '#ffb21c'], [33, 5, 24, '#4d9a35'], [2, -9, -6, '#d8301f'], [4, 10, 5, '#4d9a35']].map(([x, y, t, f]) => r(x, y, 22, 5, 2.5, f, t)).join('')
         + [[-24, -1, 26], [-9, 3, -18], [8, -2, 16], [24, 2, -22]].map(([x, y, t]) => r(x, y, 21, 8.5, 4, '#c26a24', t) + r(x, y - 1.4, 15, 2.6, 1.3, '#efb068', t)).join('')
         + l('M-36 3C-26-9-18 12-8 1S10-10 18 2 30 9 37-3', W, 3.6))
-      + avocado(148, 44, 34, .92, 4) + wedge(54, 118, -18, .95, ...LIME) + herb(138, 112, 20, 1.1) + herb(148, 106, 70, 1),
+      + c(150, 48, 18, SH) + c(148, 45, 18, '#2f6fa0') + c(148, 45, 14.5, W) + l('M142 43C145 38 153 40 152 46S145 50 147 46', '#e3d8d0', 2) + wedge(54, 118, -18, .95, ...LIME) + herb(138, 112, 20, 1.1) + herb(148, 106, 70, 1),
     fishBowl: () => sticks(100, 139, -4) + bowl('#1f4c5c', '#fff9ef', 100, 71, 57) + spread(46, 100, 72, 45, (x, y, i) => r(x, y, 5, 2, 1, i % 2 ? '#e9d8c2' : '#ffffff', i * 71))
       + [[74, 52, 8], [87, 45, -12], [72, 67, -8], [87, 60, 14], [101, 51, 6]].map(([x, y, t]) => at(x, y, t, 1, r(0, 0, 14, 13, 3, '#f0642f') + l('M-5-2.5C-1-5 2-1 5-3M-5 3C-1 0 2 4 5 2', '#ffc3a0', 1.7))).join('')
       + avocado(124, 62, 62, .98, 5)
       + [[72, 88], [84, 97], [97, 102]].map(([x, y]) => c(x, y, 10, '#2f7a3a') + c(x, y, 8.6, '#d4ecb0') + c(x, y, 4.2, '#eef8d8') + [0, 72, 144, 216, 288].map(a => at(x, y, a, 1, e(0, -3, .8, 1.5, '#9cc46b'))).join('')).join('')
       + citrus(119, 97, 11, ...LEMON, 12)
-      + spread(8, 96, 78, 12, (x, y) => c(x, y, 3.2, '#57a540') + c(x, y, 1.4, '#fff9ef'), 1)
-      + spread(22, 98, 72, 40, (x, y, i) => e(x, y, 1.8, 1, i % 2 ? '#2b1712' : '#f3d9a2', i * 37), 2),
+      + flakes(10, 98, 74, 38, 2),
     steak: () => plate(100, 77, 62)
       + p('M60 70C56 48 82 40 96 50 108 58 100 78 88 84 74 90 62 86 60 70', '#f2cf74') + p('M65 68C63 53 82 48 92 55 100 62 94 74 85 78 75 82 66 80 65 68', '#ffe9a6') + l('M72 66C74 58 84 57 87 63S80 72 77 67', '#eec458', 2.4) + r(83, 63, 8, 7, 2, '#fff6cc', 20)
       + at(121, 77, 58, 1, [-24, -12, 0, 12, 24].map((x, i) => at(x, Math.abs(i - 2) * 1.6, 6, 1, r(0, 1.6, 12.5, 38 - Math.abs(i - 2) * 5, 6, '#4f2413') + r(0, 0, 11, 35 - Math.abs(i - 2) * 5, 5, '#7d3a1e') + r(.8, 0, 6.4, 25 - Math.abs(i - 2) * 4, 3.2, '#e2605a'))).join(''))
-      + [[70, 100], [84, 107], [99, 109], [76, 114]].map(([x, y]) => c(x, y, 7.6, '#3d7d34') + c(x, y, 6.2, '#e3dd8a') + c(x, y, 3, '#c79a44')).join('')
-      + wedge(100, 38, 172, .8, ...LEMON) + leaf(112, 112, -20, .8),
+      + [[70, 99, 24], [86, 108, -14], [104, 113, 10], [80, 117, 32]].map(([x, y, t]) => rocket(x, y, t, .98)).join('')
+      + wedge(100, 38, 172, .8, ...LEMON),
     tomatoPasta: () => plate(100, 77, 62)
       + c(100, 78, 38, '#e0a035') + [35, 30, 25, 20, 15, 10, 5].map((R, i) => l(`M${100 - R} ${78 + i % 2 * 2}A${R} ${R} 0 1 1 ${100 + R * .5} ${n(78 + R * .86)}`, i % 2 ? '#ffd577' : '#f3b948', 3.8)).join('')
       + p('M74 76C70 58 90 54 98 60 108 50 128 60 124 76 134 88 116 102 104 96 92 106 72 96 74 76', '#cf2f1b') + p('M82 74C80 64 93 62 99 68 107 60 119 67 116 77 121 86 110 92 102 88 94 94 82 88 82 74', '#e8502f')
@@ -928,15 +824,13 @@ const ART = (() => {
     pestoPasta: () => bowl('#f4f1ff', '#b9c95c')
       + spread(24, 100, 78, 41, (x, y, i) => at(x, y, i * 67, 1, r(0, 0, 21, 8, 2, i % 2 ? '#e3b43e' : '#f3cb60') + r(9, 0, 3.4, 7, 1.7, '#9a6d1e') + l('M-8-2H5', '#fff0b0', 1.4) + (i % 3 ? '' : e(-3, 1, 5, 2.4, '#5f9a35'))))
       + [[76, 62, 20], [120, 58, -30], [92, 104, 170], [126, 92, 80], [70, 90, -60]].map(([x, y, t]) => at(x, y, t, 1, p('M-9 0A9 9 0 0 0 9 0Z', '#3d7d34') + p('M-7.4 0A7.4 7.4 0 0 0 7.4 0Z', '#eee9a4'))).join('')
-      + spread(12, 100, 78, 38, (x, y) => c(x, y, 3.4, '#5cae3c') + c(x - 1, y - 1, 1, '#b8e08d'), 1.4)
       + spread(7, 100, 80, 33, (x, y, i) => e(x, y, 5.4, 3.4, '#fff8e6', i * 63), 2.6)
       + leaf(98, 70, -20, .9, '#2f8a3a') + leaf(108, 78, 50, .8, '#46a34a'),
     porkNoodles: () => sticks(98, 139, 3) + bowl('#c4311c', '#8f4519', 100, 71, 57)
       + [[-28, 0], [-20, 1], [-12, 0], [-4, 1], [4, 0], [12, 1], [20, 0], [28, 1]].map(([d, k]) => l(`M${58 + Math.abs(d) * .32} ${72 + d}C72 ${62 + d + k * 14} 84 ${84 + d - k * 14} 98 ${72 + d}S126 ${62 + d + k * 12} ${142 - Math.abs(d) * .32} ${73 + d}`, k ? '#ffce6b' : '#eeb04a', 4.2)).join('')
       + spread(15, 98, 72, 32, (x, y, i) => e(x, y, 6, 4.4, i % 2 ? '#7a3b1c' : '#99512a', i * 44), .4)
-      + [[74, 50, 30], [84, 88, -20], [122, 86, 64], [112, 52, -40], [100, 70, 12]].map(([x, y, t]) => r(x, y, 21, 4.4, 2.2, '#ff8a1f', t)).join('')
+      + [[74, 50, 30], [84, 88, -20], [122, 86, 64], [112, 52, -40], [100, 70, 12]].map(([x, y, t]) => r(x, y, 21, 4.8, 2.4, '#bfd98a', t) + r(x, y - .8, 15, 1.4, .7, '#eef6cf', t)).join('')
       + [[88, 60, 70], [118, 70, -10], [74, 76, -50], [104, 94, 20]].map(([x, y, t]) => r(x, y, 20, 5, 2.5, '#db2a20', t)).join('')
-      + spread(9, 100, 72, 30, (x, y) => c(x, y, 3.6, '#4fa03c') + c(x, y, 1.6, '#e6f3c9'), 2)
       + wedge(128, 54, 140, .8, ...LIME),
     butterChicken: () => c(161, 116, 34, SH) + c(159, 112, 34, '#f4f1ff') + rice(159, 112, 28, 34)
       + bowl('#9a5530', '#ef8420', 88, 72, 58)
@@ -948,9 +842,8 @@ const ART = (() => {
       + e(100, 78, 46, 40, '#dca862', -12) + e(100, 77, 45, 39, '#f7dcae', -12) + spread(9, 100, 77, 36, (x, y, i) => e(x, y, 4.4, 2.6, '#d29a52', i * 40), .5)
       + [[80, 62, -14], [96, 78, 28], [78, 92, 8]].map(([x, y, t]) => chicken(x, y, t, 1.02, '#e8561f', '#b03310') + at(x, y, t + 14, 1, l('M-8-1 5-7M-6 5 9-2', '#5a1f10', 2.4))).join('')
       + [[114, 54, 10], [126, 60, -16], [117, 66, 30], [129, 74, 8], [111, 98, 20], [123, 92, -20]].map(([x, y, t]) => cube(x, y, t, 10.5, '#ffa81f', '#ffd36b')).join('')
-      + [[120, 84], [106, 50]].map(([x, y]) => c(x, y, 5, '#2f7a3a') + c(x, y, 4, '#d4ecb0')).join('')
-      + l('M112 70C116 66 122 70 121 76M104 104C110 106 116 104 118 100', '#a83271', 2.6)
-      + c(98, 99, 9.6, W) + c(97, 98, 5.6, '#f1e7e0') + herb(98, 58, 0, .95) + herb(74, 77, 60, .85),
+      + [[120, 84], [106, 50], [112, 76], [133, 64]].map(([x, y]) => c(x, y, 5, '#2f7a3a') + c(x, y, 4, '#d4ecb0')).join('')
+      + c(98, 99, 9.6, W) + c(97, 98, 5.6, '#f1e7e0'),
     salmorejo: () => bread(164, 34, 28, .8, '') + bowl('#fffdfb', '#f0683a', 94, 79, 59)
       + c(94, 80, 45, '#f57d4d') + l('M58 70C70 50 112 44 128 70', '#ff9d72', 3)
       + [[84, 76, -20], [104, 84, 30]].map(([x, y, t]) => egg(x, y, t, .92)).join('')
@@ -967,11 +860,11 @@ const ART = (() => {
     vindaloo: () => c(38, 40, 29, SH) + c(36, 37, 29, '#fffdfb') + rice(36, 37, 23, 28)
       + l('M62 112C46 118 46 132 60 134M170 66C184 58 182 44 168 46', '#3a2723', 7)
       + bowl('#3a2723', '#b02a12', 113, 82, 57) + c(113, 83, 44, '#c23a17')
-      + [[92, 66, 14], [114, 58, -20], [136, 72, 30], [98, 100, -12], [124, 102, 22]].map(([x, y, t]) => cube(x, y, t, 15, '#7a3216', '#b45c33')).join('')
-      + [[104, 78, 34], [132, 90, -14], [84, 84, 8], [120, 78, 50]].map(([x, y, t]) => cube(x, y, t, 12, '#eebb52', '#ffe19a')).join('')
+      + spread(38, 113, 83, 39, (x, y, i) => e(x, y, 5.4, 4, ['#7a3216', '#9c4a24', '#8a3c1b'][i % 3], i * 44))
+      + l('M88 70C94 62 104 64 106 70M124 104C132 102 138 94 136 88M92 100C96 106 104 106 108 102', '#f3cf9f', 2.6)
       + at(110, 92, -24, .95, p('M-17 3C-8-6 8-7 16-1 19 1 20 3 22 2 18 7 8 6 0 5-8 5-13 8-17 3', '#ff3b22') + l('M-17 3C-20 1-22 1-24-2', '#3f8f3a', 2.6))
       + leaf(130, 58, 30, .74) + leaf(92, 92, -50, .66) + leaf(112, 112, 10, .66) + l('M96 56C104 48 118 46 126 50M140 98C136 106 128 112 120 114', '#ff9d55', 2.4),
-    lemonChicken: () => at(152, 122, 40, 1, r(18, 0, 62, 15, 7, '#3a2723')) + c(94, 80, 59, SH) + c(92, 75, 59, '#3a2723') + c(92, 75, 51, '#54382f')
+    lemonChicken: () => r(97, 81, 158, 122, 15, SH) + r(95, 76, 158, 122, 15, '#7b6a62') + r(95, 76, 144, 108, 10, '#a39289')
       + [[72, 56, -30], [112, 60, 24], [84, 94, 14]].map(([x, y, t]) => chicken(x, y, t, 1.36, '#eda63c', '#b8651b') + spread(5, x, y, 11, (a, b) => c(a, b, 1.3, '#8f4a18'), t)).join('')
       + [[94, 74], [112, 88], [58, 78], [120, 104], [98, 38], [56, 96], [132, 78]].map(([x, y], i) => e(x, y, 8.4, 7, '#c98f35', i * 40) + e(x, y - 1, 7, 5.4, '#ffd97a', i * 40)).join('')
       + citrus(104, 107, 11.5, ...LEMON, 10) + citrus(90, 53, 9, ...LEMON, 34)
@@ -1110,7 +1003,8 @@ function viewHome() {
 }
 
 /* ===== 10. Recipe ===== */
-const amountText = (a, k) => { const s = scaled(a, k); return h('b', { class: 'amt' }, `${s.amount} ${s.name}`.trim()); };
+const amountText = (a, k) => { const s = scaled(a, k); return h('b', { class: 'amt' }, h('span', { class: 'nb' }, s.amount), s.amount && s.name && ' ', s.name); };
+const basicText = (list, k) => list.map((i, x) => { const s = scaled(i, k); return [x > 0 && ', ', h('b', { class: 'nb' }, s.amount), ` ${s.name}${i.prep ? ` (${i.prep})` : ''}`]; });
 const stepText = (s, k) => s.parts.map(p => p.a ? amountText(p.a, k) : p.text);
 function labelNote(r) {
   const names = read(r).ing.filter(i => isOn(r, i) && labelCheck(i.name)), strong = names.filter(i => labelCheck(i.name) === 2);
@@ -1130,7 +1024,7 @@ const storageLines = r => isRaw(r) ? ['Raw fish: eat it all the day it is bought
   : [`In the fridge within 2 hours. Eat within 2 days of cooking, or freeze it the day it is cooked${r.freeze ? '' : ' (this one loses texture in the freezer)'}.`, 'Reheat once only, one portion at a time, until steaming.', r.freeze && 'Frozen portions: once thawed, eat them the same day.', r.storage];
 function viewRecipe(r) {
   const n = portions(r), k = n / r.base, { ing } = read(r), cost = costOf(r);
-  const setN = x => { setMine(r.id, 'portions', x); render(true); };
+  const setN = x => { setMine(r.id, 'portions', x); render(true); }, needed = ing.filter(i => !i.optional), basics = needed.filter(isBasic);
   const block = (title, text) => text && h('section', { class: 'tip' }, h('h3', {}, title), [text].flat().filter(Boolean).map(t => h('p', {}, t)));
   $('bar').replaceChildren(h('a', { class: 'big act', id: 'start', href: '#cook-' + r.id }, state.cook?.id === r.id && state.cook.step ? 'Continue cooking' : 'Start cooking'));
   return [h('header', { class: 'hero', field: r.field }, h('div', { class: 'wrap' },
@@ -1141,7 +1035,7 @@ function viewRecipe(r) {
     h('section', { class: 'ing' }, h('h2', {}, 'Ingredients'),
       isRaw(r) ? h('p', { class: 'lock', id: 'portions' }, h('b', {}, '1 portion, always.'), ' Raw fish is eaten the day it is bought.')
         : h('div', { class: 'stepper' }, button('less', 'round', icon('minus'), () => setN(n - 1), { 'aria-label': 'Fewer portions', disabled: n <= 1 }), h('output', { id: 'portions', 'aria-live': 'polite' }, `${n} ${n === 1 ? 'portion' : 'portions'}`), button('more', 'round', icon('plus'), () => setN(n + 1), { 'aria-label': 'More portions', disabled: n >= MAX })),
-      h('ul', { class: 'list' }, ing.filter(i => !i.optional).map(i => { const s = scaled(i, k); return h('li', {}, h('b', {}, s.amount), h('span', {}, s.name, i.prep && h('small', {}, i.prep))); })),
+      h('ul', { class: 'list' }, needed.filter(i => !isBasic(i)).map(i => { const s = scaled(i, k); return h('li', {}, h('b', {}, s.amount), h('span', {}, s.name, i.prep && h('small', {}, i.prep))); }), basics.length > 0 && h('li', { class: 'basics' }, h('span', {}, 'Basics'), h('span', {}, basicText(basics, k)))),
       ing.filter(i => i.optional).map((i, x) => { const s = scaled(i, k); return h('label', { class: 'switch' }, h('input', { type: 'checkbox', id: 'extra-' + x, checked: isOn(r, i), onchange: e => { setMine(r.id, 'extras', { ...mine(r.id, 'extras', {}), [i.name]: e.target.checked }); render(true); } }), h('span', {}, `Add ${s.amount} ${s.name}`, h('small', {}, 'Optional'))); }),
       n > r.base && r.more && h('p', { class: 'label' }, `Bigger batch: ${r.more}`), labelNote(r),
       h('p', { class: 'soft', id: 'cost' }, `About ${money(cost.per * n)} in total. An estimate of what the recipe uses, not of whole packs.`, cost.missing.length > 0 && ` Without a price: ${cost.missing.join(', ')}.`)),
@@ -1157,32 +1051,38 @@ function remove(r) {
 }
 
 /* ===== 11. Cooking mode ===== */
-let lock = null, cooking = false;
+let lock = null, asking = null, cooking = false;
+const awake = () => !!lock && !lock.released;
+// iOS only allows this after a tap, so any tap in cooking mode asks again when needed
 async function keepAwake() {
+  await null; // the page is drawn first
   if (!cooking || document.visibilityState !== 'visible') return;
-  if (!lock || lock.released) { try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', showLock); } catch { lock = null; } }
-  if (!cooking) letSleep(); showLock();
+  if (!awake()) { try { lock = await (asking ??= navigator.wakeLock.request('screen')); lock.onrelease = showLock; } catch { lock = null; } asking = null; }
+  if (cooking) showLock(); else letSleep();
 }
 const letSleep = () => { lock?.release?.().catch(() => {}); lock = null; };
-function showLock() { const el = $('awake'); if (el) { const on = lock && !lock.released; el.textContent = on ? 'Screen stays on' : 'Screen may turn off'; el.dataset.on = on ? 'yes' : 'no'; } }
+function showLock() { if ($('awake')) $('awake').hidden = awake(); if ($('stays')) $('stays').hidden = !awake(); }
+const fixLock = async () => { await keepAwake(); if (!awake()) toast('This browser did not allow it. On iPhone: Settings > Display & Brightness > Auto-Lock.'); };
 function viewCook(r) {
   const steps = stepsOf(r), k = portions(r) / r.base, { ing } = read(r), last = steps.length + 1;
   if (state.cook?.id !== r.id || Date.now() - state.cook.at > 12 * HOUR) state.cook = { id: r.id, step: 0, done: {}, at: Date.now() };
   const c = state.cook; c.step = Math.min(c.step, last); if (c.step === last) c.end ??= Date.now(); save(); cooking = true; keepAwake();
   const move = d => { const to = c.step + d; if (to < 0) return go('#recipe-' + r.id); if (to > last) { state.cook = null; save(); toast('Done. Enjoy it.'); return go('#recipe-' + r.id); } c.step = to; if (to < last) delete c.end; save(); render(); };
   viewCook.move = move;
-  const s = steps[c.step - 1], times = s ? s.parts.filter(p => p.minutes) : [];
+  const s = steps[c.step - 1], times = s ? s.parts.filter(p => p.minutes) : [], needed = ing.filter(i => isOn(r, i)), basics = needed.filter(isBasic);
+  const got = (key, name, more) => h('label', { class: 'switch' }, h('input', { type: 'checkbox', id: 'got-' + plain(key).replace(/[^a-z0-9]+/g, '-'), checked: !!c.done[key], onchange: e => { c.done[key] = e.target.checked; save(); } }), h('span', {}, name, more && h('small', {}, more)));
   $('bar').replaceChildren(h('div', { class: 'row' }, button('prev', 'big line', [icon('back'), 'Back'], () => move(-1)), button('next', 'big ink', [c.step === 0 ? 'Start' : c.step === last ? 'Finish' : c.step === last - 1 ? 'All done' : 'Next', icon('next')], () => move(1))));
-  const body = c.step === 0 ? [h('h1', { tabindex: '-1' }, 'Get ready'), h('p', { class: 'say' }, `${portions(r)} ${portions(r) === 1 ? 'portion' : 'portions'}. Wash, cut and measure first.`),
-      h('div', { class: 'ready' }, ing.filter(i => isOn(r, i)).map((i, x) => { const t = scaled(i, k); return h('label', { class: 'switch' }, h('input', { type: 'checkbox', id: 'got-' + x, checked: !!c.done[i.name + x], onchange: e => { c.done[i.name + x] = e.target.checked; save(); } }), h('span', {}, h('b', {}, `${t.amount} ${t.name}`.trim()), i.prep && h('small', {}, i.prep))); })),
+  const body = c.step === 0 ? [h('h1', { tabindex: '-1' }, 'Get ready'), h('p', { class: 'say' }, `${portions(r)} ${portions(r) === 1 ? 'portion' : 'portions'}. Wash, cut and measure first.`, h('span', { id: 'stays', hidden: true }, ' The screen stays on while cooking.')),
+      h('div', { class: 'ready' }, needed.filter(i => !isBasic(i)).map((i, x) => { const t = scaled(i, k); return got(i.name + x, h('b', {}, `${t.amount} ${t.name}`.trim()), i.prep); }), basics.length > 0 && got('Basics', h('b', {}, 'Basics'), basicText(basics, k))),
       labelNote(r), portions(r) > r.base && r.more && h('p', { class: 'label' }, r.more), (r.check || []).map(t => h('p', { class: 'label' }, t))]
     : s ? [h('h1', { tabindex: '-1' }, s.head || `Step ${c.step}`), h('p', { class: 'step' }, stepText(s, k)),
       h('div', { class: 'times' }, times.map((p, i) => { const id = `${r.id}-${c.step}-${i}`; return button('time-' + i, 'big ground', [icon('clock'), h('span', {}, `${i ? 'Then' : 'Start'} ${mins(p.minutes)}`)], () => startTimer(id, s.head || r.title, p.minutes), { 'data-timer': id }); }))]
     : [h('h1', { tabindex: '-1' }, 'Done'), isRaw(r) ? h('p', { class: 'step' }, 'Eat all of it now. No leftovers with raw fish.')
         : h('div', { class: 'step', id: 'left' }, h('p', {}, 'Leftovers in the fridge before ', h('b', { class: 'amt' }, hourText(c.end + 2 * HOUR)), '.'), h('p', {}, 'Eat them by ', h('b', { class: 'amt' }, dayText(c.end + 2 * DAY)), ', or freeze them today.'), h('p', {}, 'Reheat once, until steaming.')), noteBox(r)];
   return [h('div', { class: 'cook', field: r.field }, h('header', { class: 'wrap row' }, h('a', { class: 'round', id: 'leave', href: '#recipe-' + r.id, 'aria-label': 'Leave cooking mode' }, icon('close')),
-    h('div', { class: 'where' }, h('span', {}, c.step === 0 ? r.title : c.step === last ? r.title : `Step ${c.step} of ${steps.length}`), button('awake', 'plain', '…', () => toast(lock && !lock.released ? 'The screen stays on while cooking mode is open.' : 'This browser did not allow it. On iPhone: Settings > Display & Brightness > Auto-Lock.')))),
+    h('div', { class: 'where' }, h('span', {}, c.step === 0 ? r.title : c.step === last ? r.title : `Step ${c.step} of ${steps.length}`))),
     h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': '0', 'aria-valuemax': String(last), 'aria-valuenow': String(c.step) }, Array.from({ length: last }, (_, i) => h('i', { class: i < c.step ? 'on' : '' }))),
+    button('awake', 'awake', 'The screen may go dark. Tap here to keep it on.', fixLock, { hidden: true }),
     h('main', { class: 'wrap', 'aria-live': 'polite' }, body), h('p', { class: 'keys wrap' }, 'Keys: ← → to move, T for the timer, Esc to leave'))];
 }
 
@@ -1325,7 +1225,7 @@ function applyImport(data, replace) {
   if (replace) { state = { ...EMPTY(), timers: state.timers }; for (const id of BUILT.keys()) if (!data.ok.some(o => o.data.id === id)) state.deleted[id] = data.deleted[id] || Date.now(); }
   else for (const [id, t] of Object.entries(data.deleted)) if (get(id) && (state.recipes[id]?.at || 0) < t) { delete state.recipes[id]; state.deleted[id] = t; }
   for (const { data: r, at } of data.ok) {
-    const same = BUILT.has(r.id) && JSON.stringify(clean(BUILT.get(r.id), r.id).r) === JSON.stringify(r), here = get(r.id);
+    const same = BUILT.has(r.id) && (!at || JSON.stringify(clean(BUILT.get(r.id), r.id).r) === JSON.stringify(r)), here = get(r.id); // at 0: a starting recipe, never edited
     if ((state.recipes[r.id]?.at || 0) > at || (state.deleted[r.id] || 0) > at) continue;
     if (same) { if (here) { if (at || replace) delete state.recipes[r.id]; continue; } }
     if ((!here || here.type !== r.type) && count(r.type) >= LIMIT[r.type]) { skipped.push(`${r.title}: no free ${r.type} slot`); continue; }
@@ -1345,7 +1245,7 @@ function viewData() {
     h('section', {}, h('h2', {}, 'Save a copy'), h('p', {}, 'Moves everything between phone and laptop: recipes, notes and favourites.'), h('div', { class: 'row' }, button('export', 'big act', 'Save file', saveFile), button('copy', 'big line', 'Copy as text', () => { const t = exportText(), box = $('copy-box'); navigator.clipboard?.writeText(t).then(() => toast('Copied')).catch(() => { box.hidden = false; box.value = t; box.select(); toast('Select the text and copy it.'); }); })), h('textarea', { id: 'copy-box', rows: '4', hidden: true, readonly: true, 'aria-label': 'Copy of the data' })),
     h('section', {}, h('h2', {}, 'Bring a copy in'), h('label', { class: 'field' }, h('span', {}, 'Choose a file'), h('input', { type: 'file', id: 'file', onchange: async e => { const f = e.target.files[0]; if (f) show(await f.text()); } })), h('label', { class: 'field' }, h('span', {}, 'Or paste the text'), h('textarea', { id: 'paste', rows: '3' })), button('read', 'big line', 'Read the text', () => show($('paste').value)), out),
     h('section', {}, h('h2', {}, 'Put it on the iPhone'), h('ol', {}, ['Open the web address of the app in Safari.', 'Tap the Page Menu button in the address bar, then Share. With the Bottom or Top tab layout, tap Share.', 'Scroll down and tap Add to Home Screen. If it is missing, tap Edit Actions and add it.', 'Keep Open as Web App on and tap Add.', 'From then on, open it from the Home Screen: Safari keeps its own separate data.'].map(t => h('li', {}, t)))),
-    h('section', {}, h('h2', {}, 'Sound and screen'), h('p', {}, 'Timers stay correct after switching apps, but a web app cannot ring in the background or with the iPhone locked. For long waits, also set a timer in the Clock app.'), button('sound', 'big line', 'Test the sound', () => { unlockSound(); setTimeout(beep, 80); setTimeout(quiet, 1500); })),
+    h('section', {}, h('h2', {}, 'Sound and screen'), h('p', {}, 'Cooking mode keeps the screen on by itself. Timers stay correct after switching apps, but a web app cannot ring in the background or with the iPhone locked. For long waits, also set a timer in the Clock app.'), button('sound', 'big line', 'Test the sound', () => { unlockSound(); setTimeout(beep, 80); setTimeout(quiet, 1500); })),
     gone.length > 0 && h('section', {}, h('h2', {}, 'Deleted starting recipes'), h('div', { class: 'stack' }, gone.map(r => button('restore-' + r.id, 'big line', `Restore: ${r.title}`, () => { if (count(r.type) >= LIMIT[r.type]) return toast('No free slot. Delete a recipe first.'); delete state.deleted[r.id]; save(); render(); toast('Restored'); })))))];
 }
 
@@ -1358,7 +1258,7 @@ function render(stay) {
   const bad = r && blockedIn(r).length;
   const view = r && m[1] === 'edit' ? viewForm(r) : r && !bad ? (m[1] === 'cook' ? viewCook(r) : viewRecipe(r)) : m?.[1] === 'new' && LIMIT[m[2]] ? viewForm(null, m[2]) : hash === 'data' ? viewData() : viewHome();
   if (!cooking) letSleep(); document.body.dataset.view = cooking ? 'cook' : 'page'; if (cooking) document.body.style.setProperty('--field', r.field);
-  $('app').replaceChildren(...view); if ($('grid')) drawGrid(); showLock(); tick();
+  $('app').replaceChildren(...view); if ($('grid')) drawGrid(); tick();
   if (same && focus && $(focus)) $(focus).focus({ preventScroll: true }); else if (!same) document.querySelector('h1')?.focus({ preventScroll: true });
   scrollTo(0, stay || (same && !cooking) ? y : hash === 'home' ? homeScroll : 0);
 }
@@ -1368,6 +1268,7 @@ addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); i
 addEventListener('storage', e => { if (e.key === KEY && !$('form')) { state = load(); render(true); drawTimers(); } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { keepAwake(); tick(); } });
 addEventListener('pointerdown', () => { if (audio && audio.state !== 'running') unlockSound(); });
+addEventListener('click', () => { if (cooking && !awake()) keepAwake(); });
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || $('ask').open || /^(TEXTAREA|SELECT)$/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox')) return;
   if (cooking) { if (e.key === 'ArrowRight') viewCook.move(1); else if (e.key === 'ArrowLeft') viewCook.move(-1); else if (e.key === 'Escape') $('leave').click(); else if (e.key.toLowerCase() === 't') document.querySelector('[data-timer]:not(:disabled)')?.click(); }
